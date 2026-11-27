@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purok Golden Shower Officer Web Application</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — GOLDEN SHOWER (CASSIA FISTULA) & BOTANICAL FOREST PALETTE
+       ========================================================================== */
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-100: #d1fae5;
+      --emerald-50:  #ecfdf5;
+
+      --gold-700: #b45309;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-400: #fbbf24;
+      --gold-200: #fde68a;
+      --gold-100: #fef3c7;
+      --gold-50:  #fffbeb;
+
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-500: #6b7280;
+      --slate-300: #d1d5db;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+
+      --rose-700: #be123c;
+      --rose-100: #ffe4e6;
+      --white:    #ffffff;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 6px rgba(6, 78, 59, 0.08);
+      --shadow-md: 0 12px 30px rgba(6, 78, 59, 0.16);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--gold-50);
+      color: var(--slate-900);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       3. HEADER BANNER & TOP-RIGHT LEADER PORTAL CONTROL
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 58%, var(--emerald-800) 100%);
+      color: var(--white);
+      padding: 1.25rem 1.25rem;
+      border-bottom: 4px solid var(--gold-500);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-emblem {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.28), rgba(255, 255, 255, 0.06));
+      border: 1.5px solid var(--gold-400);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--gold-50);
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #a7f3d0;
+    }
+
+    /* Right side mode indicator + LEADER button */
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      color: #d1fae5;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .role-badge.is-leader {
+      background: var(--gold-400);
+      color: var(--emerald-950);
+      border-color: var(--gold-200);
+    }
+
+    .role-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34d399;
+    }
+
+    .role-badge.is-leader .role-dot {
+      background-color: var(--emerald-950);
+    }
+
+    /* ==========================================================================
+       4. BUTTONS & FORM CONTROLS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-leader {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--white);
+      border-color: var(--gold-400);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
+    }
+    .btn-leader:hover {
+      background: linear-gradient(135deg, var(--gold-600), var(--gold-700));
+    }
+
+    .btn-leader-active {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--gold-200);
+      border-color: var(--gold-400);
+    }
+    .btn-leader-active:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald-800);
+      color: var(--white);
+    }
+    .btn-emerald:hover {
+      background-color: var(--emerald-900);
+    }
+
+    .btn-gold {
+      background-color: var(--gold-600);
+      color: var(--white);
+    }
+    .btn-gold:hover {
+      background-color: var(--gold-700);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+    .btn-outline:hover {
+      background-color: var(--slate-100);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.68rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-view {
+      background-color: var(--emerald-50);
+      color: var(--emerald-800);
+      border-color: #a7f3d0;
+    }
+    .btn-view:hover {
+      background-color: var(--emerald-100);
+    }
+
+    .btn-edit {
+      background-color: var(--gold-100);
+      color: var(--gold-700);
+      border-color: var(--gold-200);
+    }
+    .btn-edit:hover {
+      background-color: var(--gold-200);
+    }
+
+    .btn-delete {
+      background-color: var(--rose-100);
+      color: var(--rose-700);
+      border-color: #fecdd3;
+    }
+    .btn-delete:hover {
+      background-color: #fecdd3;
+    }
+
+    /* ==========================================================================
+       5. MAIN CONTAINER, SUMMARY CARDS & PANELS
+       ========================================================================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--gold-200);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin-top: 0.15rem;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       6. LEADER'S PORTAL PANEL (HIDDEN IN VIEWER MODE)
+       ========================================================================== */
+    .leader-portal {
+      display: none;
+      border: 2px solid var(--gold-400);
+      border-top: 5px solid var(--gold-600);
+    }
+
+    body.leader-mode .leader-portal {
+      display: block;
+    }
+
+    .panel-header {
+      padding: 1rem 1.25rem;
+      background-color: var(--emerald-50);
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .leader-portal .panel-header {
+      background-color: var(--gold-100);
+      border-bottom-color: var(--gold-200);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald-950);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .portal-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--emerald-900);
+      color: var(--gold-200);
+    }
+
+    .officer-form {
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--slate-900);
+      background-color: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-600);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .form-footer {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .form-error {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose-700);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-left: auto;
+    }
+
+    /* ==========================================================================
+       7. SEARCH, CATEGORY FILTER & OFFICERS ROSTER GRID/TABLE
+       ========================================================================== */
+    .toolbar {
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--slate-200);
+      background-color: var(--white);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-500);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      padding-left: 2.35rem;
+    }
+
+    .filter-box {
+      flex: 0 1 250px;
+    }
+
+    .roster-grid {
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+      background-color: #fafaf9;
+    }
+
+    .officer-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--emerald-800);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .officer-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .badge-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background-color: var(--emerald-50);
+      color: var(--emerald-900);
+      border: 1px solid #a7f3d0;
+    }
+
+    .category-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--gold-100);
+      color: var(--gold-700);
+      border: 1px solid var(--gold-200);
+      text-align: right;
+    }
+
+    .officer-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-top: 0.35rem;
+    }
+
+    .officer-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--emerald-800);
+      margin-top: 0.2rem;
+    }
+
+    .officer-details {
+      font-size: 0.875rem;
+      color: var(--slate-700);
+      background-color: var(--gold-50);
+      border: 1px solid var(--gold-100);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Leader-only card buttons hidden in Viewer Mode */
+    .leader-only-actions {
+      display: none;
+      gap: 0.4rem;
+    }
+
+    body.leader-mode .leader-only-actions {
+      display: flex;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.75rem 1rem;
+      color: var(--slate-500);
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--slate-300);
+    }
+
+    /* ==========================================================================
+       8. MODALS (LEADER PIN LOGIN, VIEW DETAILS, DELETE CONFIRM) & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 44, 34, 0.62);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      border-top: 5px solid var(--gold-500);
+    }
+
+    .modal-card.emerald-top {
+      border-top-color: var(--emerald-800);
+    }
+
+    .modal-card.danger-top {
+      border-top-color: var(--rose-700);
+    }
+
+    .modal-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--emerald-950);
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      margin-bottom: 1rem;
+    }
+
+    .pin-hint {
+      font-size: 0.78rem;
+      background-color: var(--gold-50);
+      border: 1px solid var(--gold-200);
+      color: var(--gold-700);
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.9rem;
+    }
+
+    .pin-input {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+    }
+
+    .detail-box {
+      background-color: var(--gold-50);
+      border: 1px solid var(--gold-200);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .detail-row strong {
+      color: var(--emerald-900);
+      display: inline-block;
+      min-width: 105px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: var(--emerald-950);
+      color: var(--gold-50);
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--gold-400);
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .brand h1 { font-size: 1.08rem; }
+      .filter-box { flex: 1 1 100%; }
+      .form-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY HEADER WITH GOLDEN SHOWER EMBLEM & TOP-RIGHT LEADER BUTTON
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <!-- Custom Golden Shower (Cassia fistula) Blossom Raceme SVG -->
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 4C17 11 19 20 18 32" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 6C22 4 26 5 27 8C24 9 20 8 18 6Z" fill="#34d399"/>
+            <circle cx="18" cy="9" r="3.4" fill="#fbbf24"/>
+            <circle cx="12" cy="14.5" r="3.6" fill="#f59e0b"/>
+            <circle cx="24" cy="14.5" r="3.6" fill="#fbbf24"/>
+            <circle cx="11.5" cy="22" r="3.8" fill="#fbbf24"/>
+            <circle cx="24.5" cy="22" r="3.8" fill="#f59e0b"/>
+            <circle cx="18" cy="28.5" r="3.2" fill="#fde68a"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Purok Golden Shower Officer Web Application</h1>
+          <p>Community Leadership Directory &amp; Village Governance Portal</p>
+        </div>
+      </div>
+
+      <!-- Top-Right Role Status & LEADER PIN Portal Trigger -->
+      <div class="header-controls">
+        <span class="role-badge" id="roleBadge">
+          <span class="role-dot"></span>
+          <span id="roleBadgeText">Viewer Mode</span>
+        </span>
+
+        <button type="button" id="leaderToggleBtn" class="btn btn-leader">
+          <svg id="leaderBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span id="leaderBtnText">LEADER</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         KPI SUMMARY BAR
+         ====================================================================== -->
+    <section class="stats-grid" aria-label="Purok Golden Shower Statistics">
+      <article class="stat-card">
+        <div>
+          <div class="stat-label">Total Purok Officers</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-icon" style="background:var(--emerald-50); color:var(--emerald-800);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div>
+          <div class="stat-label">Active Committees</div>
+          <div class="stat-value" id="statCategories" style="color:var(--gold-600);">0</div>
+        </div>
+        <div class="stat-icon" style="background:var(--gold-100); color:var(--gold-700);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div>
+          <div class="stat-label">Current Access Level</div>
+          <div class="stat-value" id="statAccess" style="font-size:1.25rem; color:var(--emerald-900);">Member / Viewer</div>
+        </div>
+        <div class="stat-icon" style="background:var(--emerald-100); color:var(--emerald-900);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         LEADER'S PORTAL — ADD / MODIFY OFFICERS (UNLOCKED VIA PIN)
+         ====================================================================== -->
+    <section class="panel leader-portal" id="leaderPortalSection" aria-labelledby="portalHeading">
+      <div class="panel-header">
+        <h2 class="panel-title" id="portalHeading">
+          <span id="formHeadingText">Add New Purok Officer</span>
+          <span class="portal-tag" id="portalModeTag">Leader's Portal</span>
+        </h2>
+        <button type="button" id="resetSampleBtn" class="btn btn-outline btn-sm">Reset Sample Data</button>
+      </div>
+
+      <form id="officerForm" class="officer-form" novalidate>
+        <!-- Officer Full Name -->
+        <div class="form-group">
+          <label for="officerName">Officer Full Name *</label>
+          <input type="text" id="officerName" class="form-control" placeholder='e.g., Ricardo "Carding" Magbanua' required />
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label for="officerCategory">Category *</label>
+          <select id="officerCategory" class="form-control" required>
+            <option value="Executive Committee">Executive Committee</option>
+            <option value="Peace & Order / Tanod">Peace &amp; Order / Tanod</option>
+            <option value="Health & Sanitation">Health &amp; Sanitation</option>
+            <option value="Youth & Sports / SK">Youth &amp; Sports / SK</option>
+            <option value="Livelihood & Environment">Livelihood &amp; Environment</option>
+            <option value="Disaster & Emergency Response">Disaster &amp; Emergency Response</option>
+          </select>
+        </div>
+
+        <!-- Appointment / Term Start Date -->
+        <div class="form-group">
+          <label for="officerDate">Date (Appointment / Term Start) *</label>
+          <input type="date" id="officerDate" class="form-control" required />
+        </div>
+
+        <!-- Details (Role Title, Zone, Contact & Duties) -->
+        <div class="form-group full-width">
+          <label for="officerDetails">Details (Position Title, Assigned Zone, Contact Number &amp; Duties) *</label>
+          <textarea id="officerDetails" class="form-control" placeholder="e.g., Purok President — Sector B (Chapel Area) | Contact: 0917-542-8810 | Leads monthly assembly and barangay coordination." required></textarea>
+        </div>
+
+        <div class="form-footer">
+          <span class="form-error" id="formError" role="alert"></span>
+          <div class="form-actions">
+            <button type="button" id="cancelEditBtn" class="btn btn-outline" style="display:none;">Cancel Edit</button>
+            <button type="submit" id="saveOfficerBtn" class="btn btn-emerald">
+              <span id="saveOfficerBtnText">+ Add Purok Officer</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ======================================================================
+         CURRENT PUROK GOLDEN SHOWER OFFICERS ROSTER (VISIBLE TO ALL)
+         ====================================================================== -->
+    <section class="panel" aria-labelledby="rosterHeading">
+      <div class="panel-header">
+        <h2 class="panel-title" id="rosterHeading">Current Purok Golden Shower Officers</h2>
+        <span style="font-size:0.82rem; font-weight:700; color:var(--emerald-800);" id="rosterCounter">Showing 0 officers</span>
+      </div>
+
+      <!-- Search & Category Filter Bar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="searchInput" class="form-control" placeholder="Search officer name, ID, or details..." />
+        </div>
+
+        <div class="filter-box">
+          <select id="categoryFilter" class="form-control" aria-label="Filter by Category">
+            <option value="ALL">All Categories</option>
+            <option value="Executive Committee">Executive Committee</option>
+            <option value="Peace & Order / Tanod">Peace &amp; Order / Tanod</option>
+            <option value="Health & Sanitation">Health &amp; Sanitation</option>
+            <option value="Youth & Sports / SK">Youth &amp; Sports / SK</option>
+            <option value="Livelihood & Environment">Livelihood &amp; Environment</option>
+            <option value="Disaster & Emergency Response">Disaster &amp; Emergency Response</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Officers Cards Grid -->
+      <div class="roster-grid" id="rosterGrid">
+        <!-- Officer cards rendered dynamically by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: VILLAGE LEADER PIN AUTHENTICATION
+       ======================================================================== -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">Village Leader Portal Access</h3>
+      <p class="modal-desc">Enter the Village Leader PIN to unlock adding, modifying, and deleting Purok Golden Shower Officers.</p>
+      <div class="pin-hint">Demo Testing PIN: <strong>1234</strong></div>
+
+      <form id="pinForm" novalidate>
+        <div class="form-group">
+          <label for="pinInput">4-Digit Leader PIN</label>
+          <input type="password" id="pinInput" class="form-control pin-input" maxlength="6" inputmode="numeric" placeholder="••••" autocomplete="off" required />
+        </div>
+        <div class="form-error" id="pinError" style="margin-top:0.5rem;" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" id="closePinModalBtn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-leader">Unlock Leader's Portal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: VIEW OFFICER FULL DETAILS (AVAILABLE TO VIEWERS & LEADERS)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsModalTitle">
+    <div class="modal-card emerald-top">
+      <h3 id="detailsModalTitle">Officer Profile Details</h3>
+      <div class="detail-box" id="detailsModalContent"></div>
+      <div class="modal-actions">
+        <button type="button" id="closeDetailsModalBtn" class="btn btn-emerald">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: DELETE CONFIRMATION (LEADER'S PORTAL)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card danger-top">
+      <h3 id="deleteModalTitle">Delete Purok Officer?</h3>
+      <p class="modal-desc" id="deleteModalMessage">Are you sure you want to remove this officer?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-delete">Yes, Delete Officer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Banner -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       VANILLA ES6+ LOGIC — ROLE SWITCHING & LOCALSTORAGE PERSISTENCE
+       ======================================================================== -->
+  <script>
+    (() => {
+      // Storage key & Village Leader default PIN
+      const STORAGE_KEY = "purok_golden_shower_v2";
+      const LEADER_PIN = "1234";
+
+      // Pre-seeded realistic Filipino sample officers for Purok Golden Shower
+      const SAMPLE_OFFICERS = [
+        {
+          id: "PGS-001",
+          name: 'Ricardo "Carding" Magbanua',
+          category: "Executive Committee",
+          date: "2025-01-15",
+          details: "Purok President — Sector B (Chapel & Plaza) | Contact: 0917-542-8810 | Presides over monthly Purok assemblies, community resolutions, and Barangay Council coordination."
+        },
+        {
+          id: "PGS-002",
+          name: "Marites Villanueva-Santos",
+          category: "Executive Committee",
+          date: "2025-01-15",
+          details: "Purok Secretary & Treasurer — Sector A (Highway Side) | Contact: 0918-309-4421 | Maintains household census records, Purok clearances, and community fund ledger."
+        },
+        {
+          id: "PGS-003",
+          name: "Danilo P. Espiritu",
+          category: "Peace & Order / Tanod",
+          date: "2025-02-03",
+          details: "Chief Purok Tanod Coordinator — All Sectors | Contact: 0927-814-6205 | Leads nightly ronda patrols, curfew enforcement, and Katarungang Pambarangay mediation support."
+        },
+        {
+          id: "PGS-004",
+          name: "Corazon L. Bautista",
+          category: "Health & Sanitation",
+          date: "2025-02-18",
+          details: "Barangay Health Worker (BHW) Lead — Sector C (Riverside) | Contact: 0908-661-9374 | Coordinates maternal immunization drives, dengue clean-up days, and senior wellness checks."
+        },
+        {
+          id: "PGS-005",
+          name: "Jomar D. Macapagal",
+          category: "Youth & Sports / SK",
+          date: "2025-03-10",
+          details: "SK & Youth Sports Coordinator — Sector D (Upper Hill) | Contact: 0995-218-7740 | Organizes youth basketball leagues, scholarship endorsements, and digital literacy workshops."
+        },
+        {
+          id: "PGS-006",
+          name: "Engr. Clarissa R. Caballes",
+          category: "Disaster & Emergency Response",
+          date: "2025-04-05",
+          details: "BDRRMC Purok Focal Person — Sector C & D | Contact: 0915-734-1198 | Manages flood early-warning alerts, evacuation center readiness, and first-aid supply kits."
+        }
+      ];
+
+      // Application State (starts in Viewer / Member Mode by default)
+      let officers = [];
+      let isLeaderMode = false;
+      let editingOfficerId = null;
+      let pendingDeleteId = null;
+
+      // Cached DOM Elements
+      const roleBadge = document.getElementById("roleBadge");
+      const roleBadgeText = document.getElementById("roleBadgeText");
+      const leaderToggleBtn = document.getElementById("leaderToggleBtn");
+      const leaderBtnText = document.getElementById("leaderBtnText");
+      const leaderBtnIcon = document.getElementById("leaderBtnIcon");
+
+      const statTotal = document.getElementById("statTotal");
+      const statCategories = document.getElementById("statCategories");
+      const statAccess = document.getElementById("statAccess");
+
+      const officerForm = document.getElementById("officerForm");
+      const formHeadingText = document.getElementById("formHeadingText");
+      const portalModeTag = document.getElementById("portalModeTag");
+      const nameInput = document.getElementById("officerName");
+      const categoryInput = document.getElementById("officerCategory");
+      const dateInput = document.getElementById("officerDate");
+      const detailsInput = document.getElementById("officerDetails");
+      const formError = document.getElementById("formError");
+      const saveOfficerBtn = document.getElementById("saveOfficerBtn");
+      const saveOfficerBtnText = document.getElementById("saveOfficerBtnText");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
+      const resetSampleBtn = document.getElementById("resetSampleBtn");
+
+      const searchInput = document.getElementById("searchInput");
+      const categoryFilter = document.getElementById("categoryFilter");
+      const rosterGrid = document.getElementById("rosterGrid");
+      const rosterCounter = document.getElementById("rosterCounter");
+
+      const pinModal = document.getElementById("pinModal");
+      const pinForm = document.getElementById("pinForm");
+      const pinInput = document.getElementById("pinInput");
+      const pinError = document.getElementById("pinError");
+      const closePinModalBtn = document.getElementById("closePinModalBtn");
+
+      const detailsModal = document.getElementById("detailsModal");
+      const detailsModalContent = document.getElementById("detailsModalContent");
+      const closeDetailsModalBtn = document.getElementById("closeDetailsModalBtn");
+
+      const deleteModal = document.getElementById("deleteModal");
+      const deleteModalMessage = document.getElementById("deleteModalMessage");
+      const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+      const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+      const toastEl = document.getElementById("toast");
+
+      // ======================================================================
+      // LOCALSTORAGE HELPERS
+      // ======================================================================
+      function loadOfficers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          officers = [...SAMPLE_OFFICERS];
+          saveOfficers();
+          return;
+        }
+        try {
+          const parsed = JSON.parse(saved);
+          officers = Array.isArray(parsed) ? parsed : [...SAMPLE_OFFICERS];
+        } catch (err) {
+          officers = [...SAMPLE_OFFICERS];
+          saveOfficers();
+        }
+      }
+
+      function saveOfficers() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(officers));
+      }
+
+      function generateNextId() {
+        const nums = officers
+          .map(o => parseInt(o.id.replace(/\D/g, ""), 10))
+          .filter(n => !Number.isNaN(n));
+        const highest = nums.length ? Math.max(...nums) : 0;
+        return `PGS-${String(highest + 1).padStart(3, "0")}`;
+      }
+
+      function getTodayDate() {
+        return new Date().toISOString().split("T")[0];
+      }
+
+      // ======================================================================
+      // UI FEEDBACK & ROLE MODE SWITCHING (VIEWER <-> LEADER'S PORTAL)
+      // ======================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000);
+      }
+
+      function setLeaderMode(enabled) {
+        isLeaderMode = enabled;
+        document.body.classList.toggle("leader-mode", enabled);
+
+        if (enabled) {
+          roleBadge.classList.add("is-leader");
+          roleBadgeText.textContent = "Leader's Portal";
+          leaderToggleBtn.className = "btn btn-leader-active";
+          leaderBtnText.textContent = "Lock Portal";
+          leaderBtnIcon.innerHTML = `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>`;
+          statAccess.textContent = "Village Leader";
+          statAccess.style.color = "var(--gold-700)";
+        } else {
+          roleBadge.classList.remove("is-leader");
+          roleBadgeText.textContent = "Viewer Mode";
+          leaderToggleBtn.className = "btn btn-leader";
+          leaderBtnText.textContent = "LEADER";
+          leaderBtnIcon.innerHTML = `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`;
+          statAccess.textContent = "Member / Viewer";
+          statAccess.style.color = "var(--emerald-900)";
+          resetForm();
+        }
+      }
+
+      // Top-right LEADER button click handler
+      leaderToggleBtn.addEventListener("click", () => {
+        if (isLeaderMode) {
+          setLeaderMode(false);
+          showToast("Portal locked. Returned to Viewer / Member Mode.");
+        } else {
+          pinError.textContent = "";
+          pinInput.value = "";
+          pinModal.classList.add("open");
+          setTimeout(() => pinInput.focus(), 50);
+        }
+      });
+
+      // PIN Authentication Submit
+      pinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (pinInput.value.trim() === LEADER_PIN) {
+          pinModal.classList.remove("open");
+          setLeaderMode(true);
+          showToast("Welcome! Leader's Portal unlocked.");
+        } else {
+          pinError.textContent = "Incorrect PIN. Please enter 1234 to unlock Leader's Portal.";
+          pinInput.select();
+        }
+      });
+
+      closePinModalBtn.addEventListener("click", () => {
+        pinModal.classList.remove("open");
+      });
+
+      // ======================================================================
+      // LEADER'S PORTAL CRUD OPERATIONS (ADD, EDIT, DELETE, RESET)
+      // ======================================================================
+      function resetForm() {
+        editingOfficerId = null;
+        officerForm.reset();
+        dateInput.value = getTodayDate();
+        formError.textContent = "";
+        formHeadingText.textContent = "Add New Purok Officer";
+        portalModeTag.textContent = "Leader's Portal";
+        saveOfficerBtn.className = "btn btn-emerald";
+        saveOfficerBtnText.textContent = "+ Add Purok Officer";
+        cancelEditBtn.style.display = "none";
+      }
+
+      function startEditOfficer(officer) {
+        if (!isLeaderMode) return;
+        editingOfficerId = officer.id;
+        formError.textContent = "";
+        nameInput.value = officer.name;
+        categoryInput.value = officer.category;
+        dateInput.value = officer.date;
+        detailsInput.value = officer.details;
+
+        formHeadingText.textContent = `Modify Officer (${officer.id})`;
+        portalModeTag.textContent = "Editing Record";
+        saveOfficerBtn.className = "btn btn-gold";
+        saveOfficerBtnText.textContent = "Save Changes";
+        cancelEditBtn.style.display = "inline-flex";
+
+        document.getElementById("leaderPortalSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        nameInput.focus();
+      }
+
+      officerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!isLeaderMode) return;
+
+        const name = nameInput.value.trim();
+        const category = categoryInput.value;
+        const date = dateInput.value;
+        const details = detailsInput.value.trim();
+
+        if (name.length < 3) {
+          formError.textContent = "Please enter the officer's full name (at least 3 characters).";
+          nameInput.focus();
+          return;
+        }
+        if (!date) {
+          formError.textContent = "Please select an appointment or term start date.";
+          dateInput.focus();
+          return;
+        }
+        if (details.length < 5) {
+          formError.textContent = "Please enter role, contact, or responsibility details.";
+          detailsInput.focus();
+          return;
+        }
+
+        if (editingOfficerId) {
+          const idx = officers.findIndex(o => o.id === editingOfficerId);
+          if (idx !== -1) {
+            officers[idx] = { id: editingOfficerId, name, category, date, details };
+            saveOfficers();
+            showToast(`Updated ${name} (${editingOfficerId}).`);
+          }
+        } else {
+          const newOfficer = {
+            id: generateNextId(),
+            name,
+            category,
+            date,
+            details
+          };
+          officers.unshift(newOfficer);
+          saveOfficers();
+          showToast(`Added ${name} (${newOfficer.id}) under ${category}.`);
+        }
+
+        resetForm();
+        renderAll();
+      });
+
+      cancelEditBtn.addEventListener("click", () => {
+        resetForm();
+      });
+
+      resetSampleBtn.addEventListener("click", () => {
+        if (!isLeaderMode) return;
+        officers = [...SAMPLE_OFFICERS];
+        saveOfficers();
+        resetForm();
+        renderAll();
+        showToast("Sample Purok Golden Shower officers restored.");
+      });
+
+      // Delete confirmation handlers
+      function promptDeleteOfficer(officer) {
+        if (!isLeaderMode) return;
+        pendingDeleteId = officer.id;
+        deleteModalMessage.textContent = `Remove ${officer.name} (${officer.id} — ${officer.category}) from Purok Golden Shower?`;
+        deleteModal.classList.add("open");
+      }
+
+      cancelDeleteBtn.addEventListener("click", () => {
+        pendingDeleteId = null;
+        deleteModal.classList.remove("open");
+      });
+
+      confirmDeleteBtn.addEventListener("click", () => {
+        if (!pendingDeleteId || !isLeaderMode) return;
+        const target = officers.find(o => o.id === pendingDeleteId);
+        officers = officers.filter(o => o.id !== pendingDeleteId);
+        saveOfficers();
+
+        if (editingOfficerId === pendingDeleteId) {
+          resetForm();
+        }
+        pendingDeleteId = null;
+        deleteModal.classList.remove("open");
+        renderAll();
+        showToast(`Deleted ${target ? target.name : "officer"} from roster.`);
+      });
+
+      // ======================================================================
+      // VIEW OFFICER DETAILS MODAL (FOR MEMBERS/VIEWERS & LEADERS)
+      // ======================================================================
+      function openDetailsModal(officer) {
+        detailsModalContent.innerHTML = `
+          <div class="detail-row"><strong>Badge ID:</strong> ${escapeHTML(officer.id)}</div>
+          <div class="detail-row"><strong>Full Name:</strong> ${escapeHTML(officer.name)}</div>
+          <div class="detail-row"><strong>Category:</strong> ${escapeHTML(officer.category)}</div>
+          <div class="detail-row"><strong>Date:</strong> ${escapeHTML(formatDate(officer.date))}</div>
+          <div class="detail-row"><strong>Details:</strong><br/>${escapeHTML(officer.details)}</div>
+        `;
+        detailsModal.classList.add("open");
+      }
+
+      closeDetailsModalBtn.addEventListener("click", () => {
+        detailsModal.classList.remove("open");
+      });
+
+      // Close any modal on Escape key or backdrop click
+      [pinModal, detailsModal, deleteModal].forEach(modal => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          [pinModal, detailsModal, deleteModal].forEach(m => m.classList.remove("open"));
+        }
+      });
+
+      // ======================================================================
+      // RENDERING ROSTER CARDS & STATS
+      // ======================================================================
+      function escapeHTML(str) {
+        const div = document.createElement("div");
+        div.textContent = String(str);
+        return div.innerHTML;
+      }
+
+      function formatDate(isoDate) {
+        if (!isoDate) return "N/A";
+        const [y, m, d] = isoDate.split("-");
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return `${months[parseInt(m, 10) - 1] || m} ${parseInt(d, 10)}, ${y}`;
+      }
+
+      function updateStats() {
+        statTotal.textContent = officers.length;
+        const distinctCategories = new Set(officers.map(o => o.category));
+        statCategories.textContent = distinctCategories.size;
+      }
+
+      function renderRoster() {
+        const query = searchInput.value.trim().toLowerCase();
+        const selectedCat = categoryFilter.value;
+
+        const filtered = officers.filter(o => {
+          const matchesText =
+            o.name.toLowerCase().includes(query) ||
+            o.id.toLowerCase().includes(query) ||
+            o.details.toLowerCase().includes(query);
+          const matchesCat = selectedCat === "ALL" || o.category === selectedCat;
+          return matchesText && matchesCat;
+        });
+
+        rosterCounter.textContent = `Showing ${filtered.length} of ${officers.length} officer${officers.length === 1 ? "" : "s"}`;
+
+        if (filtered.length === 0) {
+          rosterGrid.innerHTML = `
+            <div class="empty-state">
+              No Purok Golden Shower officers match your current search or category filter.
+            </div>
+          `;
+          return;
+        }
+
+        rosterGrid.innerHTML = filtered.map(officer => `
+          <article class="officer-card">
+            <div>
+              <div class="card-top">
+                <span class="badge-id">${escapeHTML(officer.id)}</span>
+                <span class="category-pill">${escapeHTML(officer.category)}</span>
+              </div>
+              <h3 class="officer-name">${escapeHTML(officer.name)}</h3>
+              <div class="officer-date">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>Appointed: ${escapeHTML(formatDate(officer.date))}</span>
+              </div>
+            </div>
+
+            <p class="officer-details">${escapeHTML(officer.details)}</p>
+
+            <div class="card-actions">
+              <button type="button" class="btn btn-sm btn-view" data-action="view" data-id="${escapeHTML(officer.id)}">
+                View Details
+              </button>
+
+              <div class="leader-only-actions">
+                <button type="button" class="btn btn-sm btn-edit" data-action="edit" data-id="${escapeHTML(officer.id)}">
+                  Edit
+                </button>
+                <button type="button" class="btn btn-sm btn-delete" data-action="delete" data-id="${escapeHTML(officer.id)}">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Event delegation for View Details, Edit, and Delete buttons
+      rosterGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+
+        const officer = officers.find(o => o.id === btn.dataset.id);
+        if (!officer) return;
+
+        const action = btn.dataset.action;
+        if (action === "view") {
+          openDetailsModal(officer);
+        } else if (action === "edit") {
+          startEditOfficer(officer);
+        } else if (action === "delete") {
+          promptDeleteOfficer(officer);
+        }
+      });
+
+      searchInput.addEventListener("input", renderRoster);
+      categoryFilter.addEventListener("change", renderRoster);
+
+      function renderAll() {
+        updateStats();
+        renderRoster();
+      }
+
+      // ======================================================================
+      // INITIALIZE APP IN VIEWER / MEMBER MODE
+      // ======================================================================
+      loadOfficers();
+      resetForm();
+      setLeaderMode(false);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
